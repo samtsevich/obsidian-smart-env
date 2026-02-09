@@ -7,20 +7,20 @@
  * Handles:
  *   1) Exchanging code for tokens
  *   2) Installing "smart-plugins" from the server via plugin_download
- *   3) Importing and using parse_zip_into_files from ../smart-plugins-obsidian/utils.js
+ *   3) Using parse_zip_into_files and other utilities from ../src/utils/smart_plugins.js
  */
 
 import { requestUrl } from 'obsidian';
 
-// Use the same utilities from smart-plugins-obsidian:
+// Use the local utilities from smart_plugins.js (previously from smart-plugins-obsidian):
 import {
-  get_smart_server_url,
-  fetch_plugin_zip,
-  parse_zip_into_files,
-  write_files_with_adapter,
-  enable_plugin,
-} from 'smart-plugins-obsidian/utils.js';
-export { get_smart_server_url, enable_plugin };
+    enable_plugin,
+    fetch_plugin_zip,
+    get_smart_server_url,
+    parse_zip_into_files,
+    write_files_with_adapter,
+} from '../src/utils/smart_plugins.js';
+export { enable_plugin, get_smart_server_url };
 
 const CLIENT_ID = 'smart-plugins-op';
 const CLIENT_SECRET = 'smart-plugins-op-secret';

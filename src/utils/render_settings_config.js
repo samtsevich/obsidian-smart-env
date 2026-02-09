@@ -1,9 +1,9 @@
 // import { SettingGroup } from 'obsidian';
-import { Setting, setIcon, Notice } from 'obsidian';
+import { Notice, Setting, setIcon } from 'obsidian';
 import { get_by_path, set_by_path } from 'smart-utils';
 import {
-  build_settings_group_map,
-  resolve_group_settings_config,
+    build_settings_group_map,
+    resolve_group_settings_config,
 } from './settings_config_utils.js';
 // polyfill for Obsidian's SettingGroup not being available in older versions
 // jsdocs using imported SettingGroup for type hinting purposes
@@ -177,6 +177,18 @@ export function render_settings_group(group_name, scope, settings_config, contai
             text.setValue(String(get_by_path(scope.settings, setting_path) || ''));
             text.onChange((value) => {
               set_by_path(scope.settings, setting_path, value);
+            });
+          });
+          break;
+        case 'password':
+          setting.addText((text) => {
+            text.setValue(String(get_by_path(scope.settings, setting_path) || ''));
+            text.inputEl.setAttribute('type', 'password');
+            text.onChange((value) => {
+              set_by_path(scope.settings, setting_path, value);
+              if (typeof setting_config.callback === 'function') {
+                handle_config_callback(setting, value, setting_config.callback, { scope });
+              }
             });
           });
           break;

@@ -1,6 +1,6 @@
 import { Modal } from 'obsidian';
-import styles from './smart_model_modal.css';
 import { render_settings_config } from '../utils/render_settings_config.js';
+import styles from './smart_model_modal.css';
 
 /**
  * @typedef {object} EditModelModalOpts
@@ -24,11 +24,19 @@ export class SmartModelModal extends Modal {
   onOpen() {
     this.titleEl.setText('Edit model');
     this.contentEl.addClass('smart-model-modal');
+    // Set up re-render callback for when models are loaded
+    this.model.set_re_render_settings_callback(() => {
+      this.render_form();
+    });
     this.render_form();
   }
 
   onClose() {
     this.contentEl.empty();
+    // Clear re-render callback
+    if (this.model.set_re_render_settings_callback) {
+      this.model.set_re_render_settings_callback(null);
+    }
     if(typeof this.params.on_close === 'function') {
       this.params.on_close();
     }
